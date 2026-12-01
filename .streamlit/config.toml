@@ -5,3 +5,11 @@ enableXsrfProtection = false
 
 [browser]
 gatherUsageStats = false
+
+[client]
+# Hide Streamlit's default menu (Deploy, Rerun, Clear cache, theme picker).
+toolbarMode = "minimal"
+
+[ui]
+# Hide Streamlit's default header/toolbar strip above the app content.
+hideTopBar = true
