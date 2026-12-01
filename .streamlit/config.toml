@@ -2,6 +2,9 @@
 headless = true
 enableCORS = false
 enableXsrfProtection = false
+# Serve the hero artwork in ./static at app/static/<file>.
+enableStaticServing = true
+runOnSave = true
 
 [browser]
 gatherUsageStats = false
