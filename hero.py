@@ -19,9 +19,10 @@ STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 HERO_CSS = """
 <style>
-/* Allow the app to expand fully and prevent horizontal page scroll */
+/* Allow the app to expand fully, prevent horizontal scroll, and set global bg */
 .stApp {
     overflow-x: hidden;
+    background-color: #f4f4fb !important;
 }
 
 /* Place the landing hero at the very top of the app. */
@@ -32,11 +33,14 @@ HERO_CSS = """
 [data-testid="stMain"],
 .main {
     padding-top: 0 !important;
+    background-color: #f4f4fb !important;
 }
 
 [data-testid="stMainBlockContainer"],
 .block-container {
     padding-top: 0 !important;
+    background-color: #f4f4fb !important;
+    max-width: 100% !important;
 }
 
 .et-hero {
@@ -48,7 +52,7 @@ HERO_CSS = """
     width: 100vw;
     margin-left: calc(50% - 50vw);
     margin-right: calc(50% - 50vw);
-    margin-bottom: 1.75rem;
+    margin-bottom: 0 !important;
     height: 100vh;
     min-height: 600px;
     background-color: #f4f4fb;
@@ -132,13 +136,12 @@ HERO_CSS = """
 }
 .et-hero a.et-hero__cta:hover {
     color: #ffffff !important;
-    text-decoration: none !important;
     filter: brightness(1.06);
 }
 #et-analyze {
     display: block;
     height: 0;
-    scroll-margin-top: 16px;
+    scroll-margin-top: 0px;
 }
 @media (max-width: 900px) {
     .et-hero { height: auto; aspect-ratio: auto; min-height: 550px; justify-content: center; }
@@ -165,7 +168,6 @@ HERO_CSS = """
 
 
 def _svg_data_uri(file_name: str) -> str:
-    """Return an inline data URI for an SVG in ``static/``, or '' if missing."""
     path = STATIC_DIR / file_name
     if not path.is_file():
         return ""
@@ -176,8 +178,6 @@ def _svg_data_uri(file_name: str) -> str:
 _PATTERN_URI = _svg_data_uri("hero_pattern.svg")
 _FACE_URI = _svg_data_uri("hero_face.svg")
 
-# Omit an artwork tag entirely when its file is missing, rather than emitting
-# a broken <img src=""> on the deployed page.
 _BG_IMG = (
     f'<img class="et-hero__bg" src="{_PATTERN_URI}" alt="" aria-hidden="true" />'
     if _PATTERN_URI
@@ -205,10 +205,8 @@ HERO_HTML = f"""
 
 
 def render_hero() -> None:
-    """Render the landing hero section (pure presentation, no analysis logic)."""
     st.markdown(HERO_CSS + HERO_HTML, unsafe_allow_html=True)
 
 
 def render_analyze_anchor() -> None:
-    """Invisible scroll target used by the hero's 'Upload Audio' button."""
     st.markdown('<span id="et-analyze"></span>', unsafe_allow_html=True)
