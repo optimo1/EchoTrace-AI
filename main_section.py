@@ -33,7 +33,7 @@ MAIN_CSS = """
     width: 100vw;
     margin-left: calc(50% - 50vw);
     margin-right: calc(50% - 50vw);
-    padding: 5rem 6rem;
+    padding: 0rem 6rem 5rem 6rem;
     background-color: #f4f4fb;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: #1b2240;
