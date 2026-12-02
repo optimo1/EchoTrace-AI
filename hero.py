@@ -84,6 +84,32 @@ HERO_CSS = """
     object-fit: contain;
     object-position: right bottom;
 }
+.et-hero__logo {
+    position: absolute;
+    top: 2.2rem;
+    left: 2.5rem;
+    z-index: 3;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    user-select: none;
+}
+.et-hero__logo-main {
+    color: #1b2240;
+}
+@keyframes et-gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.et-hero__logo-gradient {
+    background: linear-gradient(90deg, #3f46e0, #7d8ff7, #3f46e0);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: et-gradient-shift 5s ease infinite;
+}
 .et-hero__content-wrapper {
     position: relative;
     z-index: 3;
@@ -145,6 +171,7 @@ HERO_CSS = """
 }
 @media (max-width: 900px) {
     .et-hero { height: auto; aspect-ratio: auto; min-height: 550px; justify-content: center; }
+    .et-hero__logo { top: 1.5rem; left: 1.5rem; font-size: 1.4rem; }
     .et-hero__content-wrapper { padding: 2rem; }
     .et-hero__copy { max-width: 100%; }
     .et-hero__title { font-size: 3rem !important; }
@@ -193,6 +220,9 @@ HERO_HTML = f"""
 <div class="et-hero">
     {_BG_IMG}
     {_FACE_IMG}
+    <div class="et-hero__logo">
+        <span class="et-hero__logo-main">Echo</span><span class="et-hero__logo-gradient">Trace</span> <span class="et-hero__logo-main">AI</span>
+    </div>
     <div class="et-hero__content-wrapper">
         <div class="et-hero__copy">
             <h1 class="et-hero__title">Same voice.<br />Different<br />origins.</h1>
